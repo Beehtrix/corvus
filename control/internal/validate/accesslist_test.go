@@ -121,7 +121,10 @@ func TestAccessListNormalizesEvenWhenInvalid(t *testing.T) {
 	if err := AccessList(&a); err == nil {
 		t.Fatal("expected an error")
 	}
-	if a.Satisfy != "all" || len(a.Allow) != 0 || len(a.Deny) != 0 {
+	if a.Name != "" {
+		t.Errorf("name: got %q, want empty", a.Name)
+	}
+	if a.Satisfy != "all" || a.Allow == nil || a.Deny == nil || len(a.Allow) != 0 || len(a.Deny) != 0 {
 		t.Fatalf("got satisfy %q, allow %#v, deny %#v", a.Satisfy, a.Allow, a.Deny)
 	}
 }
